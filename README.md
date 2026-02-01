@@ -43,7 +43,7 @@ You can use the screening script to process a directory of CIF files.
 
 1.  **Configure Settings**: Open `run_screening.py` and modify the **USER SETTINGS** section at the top:
     ```python
-    INPUT_DIR = "./"                       # Directory containing CIF files
+    INPUT_DIR = "./examples"               # Directory containing CIF files
     TARGET_MOLECULES = ["CO2", "NH3"]      # Molecules to filter for
     OUTPUT_DIR = "found_molecules"         # Directory to save matching files
     ```

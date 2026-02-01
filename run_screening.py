@@ -11,7 +11,7 @@ from molecule_detector import find_molecules_in_cif
 # ==========================================
 
 # 1. Directory to screen (can be absolute or relative path)
-INPUT_DIR = "./"  
+INPUT_DIR = "./examples"  
 
 # 2. Molecules to search for
 # Options: "CO2", "H2", "O2", "NH3", "CH4"

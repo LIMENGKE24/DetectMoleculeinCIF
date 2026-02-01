@@ -145,3 +145,26 @@ def find_molecules_in_cif(cif_file, angle_tol=15):
 
 
 
+
+if __name__ == "__main__":
+    from pymatgen.core import Structure
+    
+    # Define an example CIF file path
+    cif_file = "examples/CO2.cif"
+
+    try:
+        # Find molecules in the structure
+        molecules = find_molecules_in_cif(cif_file)
+
+        print(f"File: {cif_file}")
+        print(f"Found {len(molecules)} molecule(s).")
+        
+        # Loop through found clusters and print details
+        for i, mol in enumerate(molecules, 1):
+            print(f"\nMolecule #{i} ({mol['type']})")
+            for idx in mol['indices']:
+                site = Structure.from_file(cif_file)[idx]
+                print(f"  index {idx:4d}  {site.specie.symbol:2s}  {site.frac_coords}")
+    except Exception as e:
+        print(f"Could not run example: {e}")
+        print("Please ensure 'examples/CO2.cif' exists.")
