@@ -1,0 +1,18 @@
+
+========================================
+           SCREENING SUMMARY
+========================================
+Total Files Processed : 6
+Files with Matches    : 6
+Errors                : 0
+----------------------------------------
+Breakdown of Findings (Files containing):
+  - CO2  : 2
+  - H2   : 1
+  - CH4  : 1
+  - O2   : 1
+  - NH3  : 1
+----------------------------------------
+Matching files copied to: /Users/mengkeli/Codes/detect_CO2/found_molecules
+Detailed log saved to   : /Users/mengkeli/Codes/detect_CO2/screening_results.log
+========================================

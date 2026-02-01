@@ -23,6 +23,7 @@ OUTPUT_DIR = "found_molecules"
 
 # 4. Log file name
 LOG_FILE = "screening_results.log"
+SUMMARY_FILE = "screening_summary.log"
 
 # 5. Angle tolerance for geometry checks (degrees)
 ANGLE_TOLERANCE = 15
@@ -108,20 +109,29 @@ def main():
             pbar.write(f"Error processing {filename}: {e}")
 
     # Summary
-    print("\n" + "="*40)
-    print("           SCREENING SUMMARY")
-    print("="*40)
-    print(f"Total Files Processed : {processed_count}")
-    print(f"Files with Matches    : {match_count}")
-    print(f"Errors                : {error_count}")
-    print("-" * 40)
-    print("Breakdown of Findings (Files containing):")
+    summary_text = []
+    summary_text.append("\n" + "="*40)
+    summary_text.append("           SCREENING SUMMARY")
+    summary_text.append("="*40)
+    summary_text.append(f"Total Files Processed : {processed_count}")
+    summary_text.append(f"Files with Matches    : {match_count}")
+    summary_text.append(f"Errors                : {error_count}")
+    summary_text.append("-" * 40)
+    summary_text.append("Breakdown of Findings (Files containing):")
     for mol, count in found_stats.items():
-        print(f"  - {mol:<5}: {count}")
-    print("-" * 40)
-    print(f"Matching files copied to: {os.path.abspath(OUTPUT_DIR)}")
-    print(f"Detailed log saved to   : {os.path.abspath(LOG_FILE)}")
-    print("="*40)
+        summary_text.append(f"  - {mol:<5}: {count}")
+    summary_text.append("-" * 40)
+    summary_text.append(f"Matching files copied to: {os.path.abspath(OUTPUT_DIR)}")
+    summary_text.append(f"Detailed log saved to   : {os.path.abspath(LOG_FILE)}")
+    summary_text.append("="*40)
+    
+    final_output = "\n".join(summary_text)
+    print(final_output)
+    
+    # Save summary to file
+    with open(SUMMARY_FILE, "w") as f:
+        f.write(final_output)
+    print(f"Summary log saved to    : {os.path.abspath(SUMMARY_FILE)}")
 
 if __name__ == "__main__":
     main()

@@ -1,0 +1,7 @@
+2026-02-01 21:39:53,246 - INFO - Started screening. Settings: Targets=['CO2', 'NH3', 'CH4', 'H2', 'O2'], Input=./examples, AngleTol=15
+2026-02-01 21:39:53,896 - INFO - HIT: AlHCOO3.cif -> Found: {'CO2': 6}
+2026-02-01 21:39:53,924 - INFO - HIT: H2.cif -> Found: {'H2': 4}
+2026-02-01 21:39:53,980 - INFO - HIT: H4C.cif -> Found: {'CH4': 2}
+2026-02-01 21:39:54,044 - INFO - HIT: O2.cif -> Found: {'O2': 8}
+2026-02-01 21:39:54,157 - INFO - HIT: H3N.cif -> Found: {'NH3': 4}
+2026-02-01 21:39:54,557 - INFO - HIT: CO2.cif -> Found: {'CO2': 24}
