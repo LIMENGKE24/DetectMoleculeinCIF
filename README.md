@@ -39,27 +39,35 @@ pip install numpy networkx pymatgen
 
 ## 🚀 Usage
 
-1.  **Prepare your Structure**: Place your `.cif` file in the directory (e.g., `structure.cif`).
-2.  **Run the Script**:
+You can use the screening script to process a directory of CIF files.
 
+1.  **Configure Settings**: Open `run_screening.py` and modify the **USER SETTINGS** section at the top:
+    ```python
+    INPUT_DIR = "./"                       # Directory containing CIF files
+    TARGET_MOLECULES = ["CO2", "NH3"]      # Molecules to filter for
+    OUTPUT_DIR = "found_molecules"         # Directory to save matching files
+    ```
+
+2.  **Run the Screening**:
     ```bash
-    python detect_molecules.py
+    python run_screening.py
     ```
 
-3.  **View Results**:
-    The script will output the number of found molecules by type and the specific atomic indices and coordinates for each.
+3.  **View Output**:
+    *   **Console**: Shows a progress bar and a final summary table.
+    *   **Log File**: Check `screening_results.log` for detailed per-file results.
+    *   **Output Directory**: `found_molecules/` will contain copies of all CIFs that matched your criteria.
 
-    ```text
-    Found 5 molecule(s) (PBC-aware).
-    Summary:
-      - CO2: 2
-      - NH3: 3
+### Using as a Python Module
+You can also import the detection logic into your own scripts:
 
-    Molecule #1 (CO2)
-      index   42  O   [0.12 0.45 0.78]
-      index   15  C   [0.15 0.50 0.80]
-      ...
-    ```
+```python
+from molecule_detector import find_molecules_in_cif
+
+molecules = find_molecules_in_cif("structure.cif", angle_tol=15)
+print(molecules)
+# Output: [{'type': 'CO2', 'indices': [0, 1, 2]}, ...]
+```
 
 ## 🧠 How It Works
 

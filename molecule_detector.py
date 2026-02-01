@@ -112,7 +112,7 @@ def identify_molecule(structure, indices, angle_tol=15):
     return None
 
 
-def find_molecules_in_cif(cif_file):
+def find_molecules_in_cif(cif_file, angle_tol=15):
     """
     Main function: Find all known molecules in CIF (supporting cross-PBC)
     """
@@ -133,7 +133,7 @@ def find_molecules_in_cif(cif_file):
     for component in nx.connected_components(G):
         indices = list(component)
         
-        mol_type = identify_molecule(structure, indices)
+        mol_type = identify_molecule(structure, indices, angle_tol=angle_tol)
         
         if mol_type:
             found_molecules.append({
@@ -145,24 +145,3 @@ def find_molecules_in_cif(cif_file):
 
 
 
-if __name__ == "__main__":
-    # Define the input CIF file path
-    cif_file = "CO2.cif"
-
-    # Find molecules in the structure
-    molecules = find_molecules_in_cif(cif_file)
-
-    print(f"Found {len(molecules)} molecule(s) (PBC-aware).")
-    
-    # Group by type for summary
-    type_counts = Counter([m['type'] for m in molecules])
-    print("Summary:")
-    for mtype, count in type_counts.items():
-        print(f"  - {mtype}: {count}")
-
-    # Loop through found clusters and print details
-    for i, mol in enumerate(molecules, 1):
-        print(f"\nMolecule #{i} ({mol['type']})")
-        for idx in mol['indices']:
-            site = Structure.from_file(cif_file)[idx]
-            print(f"  index {idx:4d}  {site.specie.symbol:2s}  {site.frac_coords}")
