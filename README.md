@@ -15,6 +15,8 @@ A robust computational tool designed to automatically identify and extract small
     *   **Unwrapping**: Coordinates are reconstructed to a continuous frame to handle PBCs.
     *   **Geometry Check**: Bond angles are calculated and compared against standard molecular geometries.
 
+<div align="center">
+
 ### Supported Molecules & Geometry Rules
 
 | Molecule | Formula | Geometry Checked |
@@ -24,6 +26,8 @@ A robust computational tool designed to automatically identify and extract small
 | **Oxygen** | O₂ | Diatomic (N/A) |
 | **Ammonia** | NH₃ | Pyramidal (~107°) |
 | **Methane** | CH₄ | Tetrahedral (~109.5°) |
+
+</div>
 
 ## ✨ Features
 
