@@ -6,7 +6,16 @@
 
 A robust computational tool designed to automatically identify and extract small molecules (CO₂, H₂, O₂, NH₃, CH₄) within complex crystal structures (CIF files). This tool leverages graph theory and periodic boundary condition (PBC) aware vector mathematics to ensure accurate detection even when molecules are split across simulation box boundaries.
 
-## 🌟 Supported Molecules
+## 🧠 How It Works
+
+1.  **Graph Construction**: The crystal structure is converted into a graph where atoms are nodes and bonds are edges.
+2.  **Component Separation**: The graph is split into connected components (isolated clusters).
+3.  **Identification**: Each cluster is analyzed:
+    *   **Size & Composition**: Checks if the atom counts match known formulas (e.g. 1 N, 3 H).
+    *   **Unwrapping**: Coordinates are reconstructed to a continuous frame to handle PBCs.
+    *   **Geometry Check**: Bond angles are calculated and compared against standard molecular geometries.
+
+### Supported Molecules & Geometry Rules
 
 | Molecule | Formula | Geometry Checked |
 | :--- | :--- | :--- |
@@ -15,15 +24,6 @@ A robust computational tool designed to automatically identify and extract small
 | **Oxygen** | O₂ | Diatomic (N/A) |
 | **Ammonia** | NH₃ | Pyramidal (~107°) |
 | **Methane** | CH₄ | Tetrahedral (~109.5°) |
-
-## 🧠 How It Works
-
-1.  **Graph Construction**: The crystal structure is converted into a graph where atoms are nodes and bonds are edges.
-2.  **Component Separation**: The graph is split into connected components (isolated clusters).
-3.  **Identification**: Each cluster is analyzed:
-    *   **Size & Composition**: Checks if the atom counts match known formulas (e.g. 1 N, 3 H).
-    *   **Unwrapping**: Coordinates are reconstructed to a continuous frame to handle PBCs.
-    *   **Geometry Check**: Bond angles are calculated and compared against standard molecular geometries (e.g. ~109.5° for CH₄).
 
 ## ✨ Features
 
